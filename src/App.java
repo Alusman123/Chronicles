@@ -100,8 +100,13 @@ public class App {
     private static void runSemesterEvents(Student player) {
         System.out.println("\n--- SEMESTER EVENTS ---");
         for (int eventNumber = 1; eventNumber <= EVENTS_PER_SEMESTER; eventNumber++) {
-            RegularStudent.Event event = RegularStudent.getRandomEvent(random);
             System.out.println("\nEvent " + eventNumber + " of " + EVENTS_PER_SEMESTER);
+            if (player instanceof WorkingStudent) {
+                ((WorkingStudent) player).triggerSpecialEvent(input);
+                continue;
+            }
+
+            RegularStudent.Event event = RegularStudent.getRandomEvent(random);
             System.out.println("\nCHALLENGE: " + event.getDescription());
             System.out.println(event.getChallenge());
 
