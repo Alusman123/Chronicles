@@ -5,28 +5,6 @@ public class App {
     private static final int EVENTS_PER_SEMESTER = 5;
     private static final Scanner input = new Scanner(System.in);
     private static final Random random = new Random();
-    private static final String[] EVENT_DESCRIPTIONS = {
-        "A classmate shares helpful notes!",
-        "You need to pay unexpected school expenses.",
-        "You receive a small academic reward!",
-        "Several deadlines make the week busy.",
-        "You have a calm and productive week.",
-        "You catch a cold and miss some study time.",
-        "A study group helps you understand the lessons.",
-        "You win a campus competition!",
-        "Extra work brings in money but takes study time.",
-        "Your professor gives the class an extra-credit task."
-    };
-    private static final int[] MONEY_CHANGES = {
-        0, -400, 500, 0, 100, -200, -50, 300, 600, 0
-    };
-    private static final int[] STRESS_CHANGES = {
-        -5, 8, -5, 12, -10, 12, -3, -2, 10, 3
-    };
-    private static final int[] ACADEMIC_POINTS = {
-        5, 0, 3, -3, 2, -5, 8, 5, -2, 10
-    };
-
     public static void main(String[] args) {
         System.out.println("======================================");
         System.out.println("       STUDENT LIFE SIMULATION");
@@ -104,23 +82,6 @@ public class App {
                 runSemesterEvents(player);
                 player.displayStatus();
 
-                // Three decisions per semester
-                for (int actionNumber = 1; actionNumber <= 3; actionNumber++) {
-                    System.out.println("\nChoose an action (" + actionNumber + "/3):");
-                    System.out.println("1. Study");
-                    System.out.println("2. Rest");
-                    System.out.println("3. Attend class");
-                    System.out.println("4. Part-time job");
-                    int action = readInt("Choose: ", 1, 4);
-
-                    switch (action) {
-                        case 1: player.study(); break;
-                        case 2: player.rest(); break;
-                        case 3: player.attendClass(); break;
-                        case 4: player.work(); break;
-                    }
-                }
-
                 finishSemester(player);
                 player.displayStatus();
 
@@ -139,11 +100,27 @@ public class App {
     private static void runSemesterEvents(Student player) {
         System.out.println("\n--- SEMESTER EVENTS ---");
         for (int eventNumber = 1; eventNumber <= EVENTS_PER_SEMESTER; eventNumber++) {
-            int eventIndex = random.nextInt(EVENT_DESCRIPTIONS.length);
+            RegularStudent.Event event = RegularStudent.getRandomEvent(random);
             System.out.println("\nEvent " + eventNumber + " of " + EVENTS_PER_SEMESTER);
-            player.applyEvent(EVENT_DESCRIPTIONS[eventIndex], MONEY_CHANGES[eventIndex],
-                    STRESS_CHANGES[eventIndex], ACADEMIC_POINTS[eventIndex]);
+            System.out.println("\nCHALLENGE: " + event.getDescription());
+            System.out.println(event.getChallenge());
+
+            RegularStudent.Choice[] choices = event.getChoices();
+            for (int i = 0; i < choices.length; i++) {
+                System.out.println((i + 1) + ". " + choices[i].getDescription());
+            }
+
+            int choiceIndex = readInt("Choose: ", 1, choices.length) - 1;
+            RegularStudent.Choice choice = choices[choiceIndex];
+            clearConsole();
+            player.applyEvent(choice.getDescription(), choice.getMoneyChange(),
+                    choice.getStressChange(), choice.getAcademicPoints());
         }
+    }
+
+    private static void clearConsole() {
+        System.out.print("\033[H\033[2J");
+        System.out.flush();
     }
 
     private static void finishSemester(Student player) {
