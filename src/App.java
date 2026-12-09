@@ -5,17 +5,26 @@ public class App {
     private static final int EVENTS_PER_SEMESTER = 5;
     private static final Scanner input = new Scanner(System.in);
     private static final Random random = new Random();
-    private static final GameEvent[] EVENTS = {
-        new GameEvent("A classmate shares helpful notes!", 0, -5, 5),
-        new GameEvent("You need to pay unexpected school expenses.", -400, 8, 0),
-        new GameEvent("You receive a small academic reward!", 500, -5, 3),
-        new GameEvent("Several deadlines make the week busy.", 0, 12, -3),
-        new GameEvent("You have a calm and productive week.", 100, -10, 2),
-        new GameEvent("You catch a cold and miss some study time.", -200, 12, -5),
-        new GameEvent("A study group helps you understand the lessons.", -50, -3, 8),
-        new GameEvent("You win a campus competition!", 300, -2, 5),
-        new GameEvent("Extra work brings in money but takes study time.", 600, 10, -2),
-        new GameEvent("Your professor gives the class an extra-credit task.", 0, 3, 10)
+    private static final String[] EVENT_DESCRIPTIONS = {
+        "A classmate shares helpful notes!",
+        "You need to pay unexpected school expenses.",
+        "You receive a small academic reward!",
+        "Several deadlines make the week busy.",
+        "You have a calm and productive week.",
+        "You catch a cold and miss some study time.",
+        "A study group helps you understand the lessons.",
+        "You win a campus competition!",
+        "Extra work brings in money but takes study time.",
+        "Your professor gives the class an extra-credit task."
+    };
+    private static final int[] MONEY_CHANGES = {
+        0, -400, 500, 0, 100, -200, -50, 300, 600, 0
+    };
+    private static final int[] STRESS_CHANGES = {
+        -5, 8, -5, 12, -10, 12, -3, -2, 10, 3
+    };
+    private static final int[] ACADEMIC_POINTS = {
+        5, 0, 3, -3, 2, -5, 8, 5, -2, 10
     };
 
     public static void main(String[] args) {
@@ -130,25 +139,10 @@ public class App {
     private static void runSemesterEvents(Student player) {
         System.out.println("\n--- SEMESTER EVENTS ---");
         for (int eventNumber = 1; eventNumber <= EVENTS_PER_SEMESTER; eventNumber++) {
-            GameEvent event = EVENTS[random.nextInt(EVENTS.length)];
+            int eventIndex = random.nextInt(EVENT_DESCRIPTIONS.length);
             System.out.println("\nEvent " + eventNumber + " of " + EVENTS_PER_SEMESTER);
-            player.applyEvent(event.description, event.moneyChange,
-                    event.stressChange, event.academicPoints);
-        }
-    }
-
-    private static class GameEvent {
-        private final String description;
-        private final int moneyChange;
-        private final int stressChange;
-        private final int academicPoints;
-
-        private GameEvent(String description, int moneyChange, int stressChange,
-                          int academicPoints) {
-            this.description = description;
-            this.moneyChange = moneyChange;
-            this.stressChange = stressChange;
-            this.academicPoints = academicPoints;
+            player.applyEvent(EVENT_DESCRIPTIONS[eventIndex], MONEY_CHANGES[eventIndex],
+                    STRESS_CHANGES[eventIndex], ACADEMIC_POINTS[eventIndex]);
         }
     }
 
