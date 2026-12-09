@@ -2,8 +2,21 @@ import java.util.Random;
 import java.util.Scanner;
 
 public class App {
+    private static final int EVENTS_PER_SEMESTER = 5;
     private static final Scanner input = new Scanner(System.in);
     private static final Random random = new Random();
+    private static final GameEvent[] EVENTS = {
+        new GameEvent("A classmate shares helpful notes!", 0, -5, 5),
+        new GameEvent("You need to pay unexpected school expenses.", -400, 8, 0),
+        new GameEvent("You receive a small academic reward!", 500, -5, 3),
+        new GameEvent("Several deadlines make the week busy.", 0, 12, -3),
+        new GameEvent("You have a calm and productive week.", 100, -10, 2),
+        new GameEvent("You catch a cold and miss some study time.", -200, 12, -5),
+        new GameEvent("A study group helps you understand the lessons.", -50, -3, 8),
+        new GameEvent("You win a campus competition!", 300, -2, 5),
+        new GameEvent("Extra work brings in money but takes study time.", 600, 10, -2),
+        new GameEvent("Your professor gives the class an extra-credit task.", 0, 3, 10)
+    };
 
     public static void main(String[] args) {
         System.out.println("======================================");
@@ -79,7 +92,7 @@ public class App {
                 System.out.println("       YEAR " + year + " - SEMESTER " + semester);
                 System.out.println("======================================");
 
-                randomEvent(player);
+                runSemesterEvents(player);
                 player.displayStatus();
 
                 // Three decisions per semester
@@ -114,24 +127,28 @@ public class App {
         showGraduationEnding(player);
     }
 
-    private static void randomEvent(Student player) {
-        int event = random.nextInt(5);
-        switch (event) {
-            case 0:
-                player.applyEvent("A classmate shares helpful notes!", 200, -5);
-                break;
-            case 1:
-                player.applyEvent("You need to pay unexpected school expenses.", -400, 10);
-                break;
-            case 2:
-                player.applyEvent("You receive a small academic reward!", 500, -5);
-                break;
-            case 3:
-                player.applyEvent("Several deadlines make the week busy.", 0, 15);
-                break;
-            default:
-                player.applyEvent("You have a calm and productive week.", 100, -10);
-                break;
+    private static void runSemesterEvents(Student player) {
+        System.out.println("\n--- SEMESTER EVENTS ---");
+        for (int eventNumber = 1; eventNumber <= EVENTS_PER_SEMESTER; eventNumber++) {
+            GameEvent event = EVENTS[random.nextInt(EVENTS.length)];
+            System.out.println("\nEvent " + eventNumber + " of " + EVENTS_PER_SEMESTER);
+            player.applyEvent(event.description, event.moneyChange,
+                    event.stressChange, event.academicPoints);
+        }
+    }
+
+    private static class GameEvent {
+        private final String description;
+        private final int moneyChange;
+        private final int stressChange;
+        private final int academicPoints;
+
+        private GameEvent(String description, int moneyChange, int stressChange,
+                          int academicPoints) {
+            this.description = description;
+            this.moneyChange = moneyChange;
+            this.stressChange = stressChange;
+            this.academicPoints = academicPoints;
         }
     }
 

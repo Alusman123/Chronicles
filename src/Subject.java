@@ -11,7 +11,7 @@ public class Subject {
     public int getGrade() { return grade; }
 
     public void addPoints(int points) {
-        grade = Math.min(100, grade + points);
+        grade = Math.max(0, Math.min(100, grade + points));
     }
 
     public void setGrade(int grade) {

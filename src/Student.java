@@ -79,9 +79,32 @@ public abstract class Student implements StudentActions {
     }
 
     public void applyEvent(String event, int moneyChange, int stressChange) {
+        applyEvent(event, moneyChange, stressChange, 0);
+    }
+
+    public void applyEvent(String event, int moneyChange, int stressChange, int academicPoints) {
         applyEvent(event);
+        if (moneyChange != 0) {
+            System.out.println("  " + (moneyChange > 0 ? "BUFF" : "NERF")
+                    + " - Money: " + signedAmount(moneyChange));
+        }
+        if (stressChange != 0) {
+            System.out.println("  " + (stressChange < 0 ? "BUFF" : "NERF")
+                    + " - Stress: " + signedAmount(stressChange));
+        }
+        if (academicPoints != 0) {
+            System.out.println("  " + (academicPoints > 0 ? "BUFF" : "NERF")
+                    + " - Grades: " + signedAmount(academicPoints) + " points");
+        }
         changeMoney(moneyChange);
         changeStress(stressChange);
+        for (Subject subject : subjects) {
+            subject.addPoints(academicPoints);
+        }
+    }
+
+    private String signedAmount(int amount) {
+        return amount > 0 ? "+" + amount : Integer.toString(amount);
     }
 
     public void calculateGpa() {
@@ -107,17 +130,17 @@ public abstract class Student implements StudentActions {
     }
 
     public void showSubjects() {
-        System.out.println("\n----- SEMESTER GRADES -----");
+        System.out.println("\n~~~~~SEMESTER GRADES~~~~~");
         for (Subject subject : subjects) {
             System.out.printf("%-30s %3d  %s%n",
                     subject.getName(), subject.getGrade(),
                     subject.passed() ? "PASSED" : "FAILED");
         }
-        System.out.println("---------------------------");
+        System.out.println("~~~~~~~~~~~~~~~~~~~~~~~~");
     }
 
     public void displayStatus() {
-        System.out.println("\n----- STUDENT STATUS -----");
+        System.out.println("\n~~~~~STUDENT STATUS~~~~~");
         System.out.println("Name: " + name);
         System.out.println("Course: " + course);
         System.out.println("Year " + year + " | Semester " + semester);
@@ -125,7 +148,7 @@ public abstract class Student implements StudentActions {
         System.out.println("Money: P" + money);
         System.out.println("Stress: " + stress + "/100");
         System.out.println("Failed subjects this semester: " + countFailedSubjects());
-        System.out.println("--------------------------");
+        System.out.println("~~~~~~~~~~~~~~~~~~~~~~~~~~");
     }
 
     public abstract void studyStrategy();
