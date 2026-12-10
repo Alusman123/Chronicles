@@ -181,7 +181,7 @@ class WorkingStudent extends Student {
                         eventInput,
                         "Sinabihan ka ng manager na lagi kang inaantok.",
                         "Apologize and promise to do better",
-                        "Sabihin na student ka at pagod ka lang",);
+                        "Sabihin na student ka at pagod ka lang");
                 if (choice == 1) {
                     changeStress(10);
                     System.out.println(getName() + " swallows the pride and keeps the job safe.");
