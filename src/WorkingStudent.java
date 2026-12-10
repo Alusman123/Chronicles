@@ -69,9 +69,9 @@ class WorkingStudent extends Student {
             case 0:
                 choice = respond(
                         eventInput,
-                        "You fall asleep in class after a night shift.",
-                        "Splash water on your face and keep listening",
-                        "Let yourself nap through it");
+                        "Ay nakatulog. You fall asleep in class after a night shift.",
+                        "Kinukurot ang sarili and keep listening",
+                        "Itulog ko nalng toh");
                 if (choice == 1) {
                     applyAttendancePoints(1);
                     changeStress(5);
@@ -79,7 +79,7 @@ class WorkingStudent extends Student {
                 } else {
                     applyAttendancePoints(-2);
                     changeStress(-5);
-                    System.out.println(getName() + " rests but misses the lesson.");
+                    System.out.println(getName() + " Ay nakatulog nga.");
                 }
                 break;
             case 1:
@@ -87,7 +87,7 @@ class WorkingStudent extends Student {
                         eventInput,
                         "A coworker asks you to cover their shift.",
                         "Cover the shift for extra pay",
-                        "Politely decline");
+                        "Reject and keep your schedule");
                 if (choice == 1) {
                     changeMoney(900);
                     changeStress(15);
@@ -101,10 +101,10 @@ class WorkingStudent extends Student {
             case 2:
                 choice = respond(
                         eventInput,
-                        "Your classmates invite you to hang out after class.",
+                        "Gala gala daw after class.",
                         "Join them for a bit",
-                        "Go straight to work",
-                        "Go home and rest");
+                        "Deretso work for extra pay",
+                        "Pahinga para makapag work");
                 if (choice == 1) {
                     changeStress(-12);
                     changeMoney(-200);
@@ -123,7 +123,7 @@ class WorkingStudent extends Student {
                         eventInput,
                         "Your laptop breaks right before a project deadline.",
                         "Pay for an emergency repair",
-                        "Borrow a classmate's laptop",
+                        "Makikihiram ng laptop sa kaklase",
                         "Use the school computer lab");
                 if (choice == 1) {
                     changeMoney(-1500);
@@ -145,7 +145,7 @@ class WorkingStudent extends Student {
                         "Your salary is delayed this week.",
                         "Ask your manager when it will be released",
                         "Borrow money from family",
-                        "Budget tightly until it arrives");
+                        "Aantay nalang ba?");
                 if (choice == 1) {
                     changeStress(8);
                     System.out.println(getName() + " gets an answer but still has to wait.");
@@ -162,8 +162,8 @@ class WorkingStudent extends Student {
             case 5:
                 choice = respond(
                         eventInput,
-                        "You catch a cold, but you have work and class.",
-                        "Rest at home for the day",
+                        "Nilalagnat ka pero may work at class ka.",
+                        "Pahinga nalang",
                         "Go to work and class anyway");
                 if (choice == 1) {
                     changeStress(-10);
@@ -179,9 +179,9 @@ class WorkingStudent extends Student {
             case 6:
                 choice = respond(
                         eventInput,
-                        "Your manager scolds you for being tired at work.",
+                        "Sinabihan ka ng manager na lagi kang inaantok.",
                         "Apologize and promise to do better",
-                        "Explain that you're also a student");
+                        "Sabihin na student ka at pagod ka lang",);
                 if (choice == 1) {
                     changeStress(10);
                     System.out.println(getName() + " swallows the pride and keeps the job safe.");

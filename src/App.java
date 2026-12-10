@@ -1,4 +1,4 @@
-import java.util.Random;
+﻿import java.util.Random;
 import java.util.Scanner;
 
 public class App {
@@ -14,7 +14,7 @@ public class App {
 
         int menu = readInt("Choose: ", 1, 2);
         if (menu == 2) {
-            System.out.println("Thank you for playing!");
+            System.out.println("Thank you for playing <3");
             input.close();
             return;
         }
@@ -26,10 +26,10 @@ public class App {
             name = input.nextLine().trim();
         }
 
-        System.out.print("Enter your course: ");
+        System.out.print("Enter your course (BSIT only, still in development): ");
         String course = input.nextLine().trim();
         while (course.isEmpty()) {
-            System.out.print("Course cannot be empty. Enter your course: ");
+            System.out.print("Course cannot be empty. Enter your course!!!!!!: ");
             course = input.nextLine().trim();
         }
 
@@ -40,7 +40,7 @@ public class App {
 
         System.out.println("\nCustomize starting settings?");
         System.out.println("1. Yes");
-        System.out.println("2. Use default settings");
+        System.out.println("2. No (Use default settings)");
         int customize = readInt("Choose: ", 1, 2);
 
         Student player;
@@ -61,8 +61,8 @@ public class App {
             }
         }
 
-        System.out.println("\nA story of a previous life...");
-        System.out.println("Your college journey begins. Your choices shape your future.");
+        System.out.println("\nA story of a previous life... almost forgot to mention that you are a student!");
+        System.out.println("Your college journey begins. Your choices shape your future. Good luck, " + player.getName() + "!");
         System.out.println("Student profile created. Total student objects: " + Student.getStudentsCreated());
 
         playGame(player);
@@ -75,9 +75,9 @@ public class App {
                 player.setProgress(year, semester);
                 player.beginSemester();
 
-                System.out.println("\n======================================");
+                System.out.println("\n--------------------------------------");
                 System.out.println("       YEAR " + year + " - SEMESTER " + semester);
-                System.out.println("======================================");
+                System.out.println("---------------------------------------");
 
                 runSemesterEvents(player);
                 player.displayStatus();
@@ -87,7 +87,7 @@ public class App {
                 player.displayStatus();
 
                 if (player.getStress() >= 90) {
-                    System.out.println("\nWarning: Your stress is very high. Remember to balance your activities.");
+                    System.out.println("\nWarning: Your stress kana sa buhay. Remember to balance your activities.");
                 }
 
                 if (semester == 2 && year < 4) {
@@ -136,9 +136,9 @@ public class App {
             System.out.println("\nYou passed all subjects. Status: REGULAR.");
         } else {
             System.out.println("\nYou failed " + failed + " subject(s). Status: IRREGULAR.");
-            System.out.println("You may retake the failed subjects.");
+            System.out.println("Bagsak ka sa ibang subjects. Need to retake them next semester.");
 
-            System.out.println("1. Retake failed subjects now");
+            System.out.println("1. Retake failed subjects now?");
             System.out.println("2. Continue and retake later");
             int choice = readInt("Choose: ", 1, 2);
 
@@ -152,7 +152,7 @@ public class App {
                 }
                 failed = player.countFailedSubjects();
                 if (failed == 0) {
-                    System.out.println("All retaken subjects are now passed.");
+                    System.out.println("Napasa mo den lahat ng subjects.");
                 } else {
                     System.out.println("Some subjects still need to be retaken.");
                 }
@@ -165,29 +165,29 @@ public class App {
     }
 
     private static void showGraduationEnding(Student player) {
-        System.out.println("\n======================================");
+        System.out.println("\n--------------------------------------");
         System.out.println("              GRADUATION!");
-        System.out.println("======================================");
-        System.out.println("Congratulations, " + player.getName() + "!");
+        System.out.println("---------------------------------------");
+        System.out.println("CONGRATSSSSS, " + player.getName() + "!");
         System.out.println("You have completed all eight semesters.");
 
         if (player.getGpa() <= 1.50) {
             System.out.println("ENDING: ACADEMIC ACHIEVER");
-            System.out.println("You finished with excellent academic performance!");
+            System.out.println("Paldo isa sa SAMMA CUM LAUDE");
         } else if (player.getStress() >= 80) {
             System.out.println("ENDING: THE SURVIVOR");
-            System.out.println("You completed college while facing many challenges.");
+            System.out.println("At least hindi sumuko, diba?");
         } else if (player.getMoney() >= 7000) {
             System.out.println("ENDING: FINANCIALLY PREPARED");
-            System.out.println("You graduated while managing your finances.");
+            System.out.println("Wow paldo, mayaman ka na sa buhay. Good job!");
         } else {
             System.out.println("ENDING: COLLEGE GRADUATE");
-            System.out.println("Your effort and decisions brought you to graduation.");
+            System.out.println("Meh, decent job, decent life. Congrats!");
         }
 
         player.displayStatus();
         System.out.println("Total student objects created: " + Student.getStudentsCreated());
-        System.out.println("Thank you for playing!");
+        System.out.println("Salamat sa paglaro! Hope you enjoyed the simulation.");
     }
 
     private static int readInt(String message, int min, int max) {

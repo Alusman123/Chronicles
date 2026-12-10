@@ -147,7 +147,7 @@ public abstract class Student implements StudentActions {
         System.out.printf("GPA: %.2f%n", gpa);
         System.out.println("Money: P" + money);
         System.out.println("Stress: " + stress + "/100");
-        System.out.println("Failed subjects this semester: " + countFailedSubjects());
+        System.out.println("Bagsak ka need mo bumawi this sem.: " + countFailedSubjects());
         System.out.println("~~~~~~~~~~~~~~~~~~~~~~~~~~");
     }
 
