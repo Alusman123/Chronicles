@@ -7,7 +7,7 @@ public class App {
     private static final Random random = new Random();
     public static void main(String[] args) {
         System.out.println("======================================");
-        System.out.println("       STUDENT LIFE SIMULATION");
+        System.out.println("       !!COLLEGE CHRONICLES SIMULATOR!!");
         System.out.println("======================================");
         System.out.println("1. New Game");
         System.out.println("2. Exit");
